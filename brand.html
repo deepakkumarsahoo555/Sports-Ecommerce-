@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Products | SPORTNEST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Promotional Bar - Full width scrolling offer -->
+    <div class="promo-bar">
+        <div class="promo-text">🔥 Flat 50% OFF on Sports Gear – Limited Time Offer!</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">SPORTNEST</div>
+        <div class="menu-toggle" id="mobile-menu" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="desktop-main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search products..." style="display: none;">
+            <div class="search-icon" onclick="toggleSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="search-recommendations" id="search-recommendations"></div>
+        </div>
+        <div class="desktop-nav">
+            <a href="order-success.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M20 7L12 3L4 7M20 7V17M20 7L12 11M12 11L4 7M12 11V21M4 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Orders
+            </a>
+            <a href="login.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Login
+            </a>
+            <a href="register.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M12 7C12 9.20914 10.2091 11 8 11C5.79086 11 4 9.20914 4 7C4 4.79086 5.79086 3 8 3C10.2091 3 12 4.79086 12 7ZM20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Register
+            </a>
+        </div>
+        <div class="cart-container" onclick="toggleCart()">
+            <span>🛒 Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Brand Header -->
+    <style>
+        .brand-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .brand-header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .brand-header-logo {
+            width: 150px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .brand-header h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+        .brand-header p {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+    </style>
+    <div class="brand-header">
+        <div class="brand-header-content">
+            <img id="brand-logo" src="" alt="" class="brand-header-logo">
+            <h1 id="brand-title">Brand Products</h1>
+            <p id="brand-description">Browse our collection of products</p>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <main class="container">
+        <h2 class="section-title" id="products-title">All Products</h2>
+        <div class="product-grid" id="brand-products-grid"></div>
+        <div id="no-products" style="display: none; text-align: center; padding: 50px;">
+            <h3>No products found for this brand.</h3>
+            <button class="view-all-btn" onclick="window.location.href='index.html'" style="margin-top: 20px;">Back to Home</button>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Cart</h3>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items">
+            <p style="padding: 20px;">Your cart is empty.</p>
+        </div>
+        <div class="sidebar-footer">
+            <h4 id="total-price">Total: ₹0</h4>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SPORTNEST</h3>
+                <p>Welcome to SPORTNEST, your one-stop destination for premium sports gear, apparel, and accessories.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@sportnest.com</p>
+                <p>Phone: +91-123-456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Sportnest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Brand configuration
+        const brandConfig = {
+            'nike': {
+                name: 'Nike',
+                logo: 'logo/nike.png',
+                description: 'Premium sportswear and footwear'
+            },
+            'adidas': {
+                name: 'Adidas',
+                logo: 'logo/adidas.jpg',
+                description: 'Performance-driven sports apparel'
+            },
+            'puma': {
+                name: 'Puma',
+                logo: 'logo/puma.jpg',
+                description: 'Dynamic sports and lifestyle products'
+            },
+            'reebok': {
+                name: 'Reebok',
+                logo: 'logo/Reebok.png',
+                description: 'Fitness and training equipment'
+            },
+            'under-armour': {
+                name: 'Under Armour',
+                logo: 'logo/under-armour.png',
+                description: 'Advanced sports technology'
+            },
+            'new-balance': {
+                name: 'New Balance',
+                logo: 'logo/new balance.png',
+                description: 'Comfort and performance footwear'
+            }
+        };
+
+        // Get brand from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const brandParam = urlParams.get('brand');
+
+        // Initialize brand page
+        function initBrandPage() {
+            if (!brandParam) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const config = brandConfig[brandParam.toLowerCase()];
+            
+            if (!config) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Set brand header info
+            document.getElementById('brand-logo').src = config.logo;
+            document.getElementById('brand-logo').alt = config.name;
+            document.getElementById('brand-title').textContent = config.name + ' Products';
+            document.getElementById('brand-description').textContent = config.description;
+            document.getElementById('products-title').textContent = config.name + ' Collection';
+            document.title = config.name + ' Products | SPORTNEST';
+
+            // Filter products by brand
+            filterProductsByBrand(brandParam.toLowerCase());
+        }
+
+        // Filter products by brand
+        function filterProductsByBrand(brand) {
+            // Convert URL brand param to match product brand format
+            let productBrand;
+            if (brand === 'under-armour') {
+                productBrand = 'UNDER ARMOUR';
+            } else if (brand === 'new-balance') {
+                productBrand = 'NEW BALANCE';
+            } else {
+                productBrand = brand.toUpperCase();
+            }
+
+            const filteredProducts = products.filter(p => p.brand.toUpperCase() === productBrand);
+
+            if (filteredProducts.length === 0) {
+                document.getElementById('brand-products-grid').style.display = 'none';
+                document.getElementById('no-products').style.display = 'block';
+                return;
+            }
+
+            displayBrandProducts(filteredProducts);
+        }
+
+        // Display products in the grid
+        function displayBrandProducts(productList) {
+            const grid = document.getElementById('brand-products-grid');
+            
+            grid.innerHTML = productList.map((item, index) => {
+                const discount = item.offer || (index % 2 === 0 ? 10 : 20);
+                const offerPrice = item.mrp ? Math.round(item.mrp * (1 - discount / 100)) : item.price;
+                return `
+                <div class="card" onclick="openProductPage(${item.id})">
+                    <div style="position: relative;">
+                        <img src="${item.img}" alt="${item.name}" style="width: 100%; height: 200px; object-fit: contain;">
+                        <div style="position: absolute; top: 10px; left: 10px; background: var(--gradient-red); color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 14px;">
+                            ${discount}% OFF
+                        </div>
+                    </div>
+                    <div class="brand">${item.brand.toUpperCase()}</div>
+                    <h3>${item.name}</h3>
+                    <div class="price-container">
+                        ${item.mrp ? `<span class="mrp">₹${item.mrp}</span>` : ''}
+                        <span class="offer-price">₹${offerPrice}</span>
+                    </div>
+                    <button class="add-btn" onclick="event.stopPropagation(); addToCart(${item.id})">ADD TO CART</button>
+                </div>
+            `}).join('');
+        }
+
+        // Open product page
+        function openProductPage(id) {
+            window.location.href = `product.html?id=${id}`;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initBrandPage();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
+

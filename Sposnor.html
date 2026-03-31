@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsors - SPORTNEST</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Promotional Bar - Full width scrolling offer -->
+    <div class="promo-bar">
+        <div class="promo-text">🎉 Join Our Elite Sponsor Network – Partner with SPORTNEST Today!</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">SPORTNEST</div>
+        <div class="menu-toggle" id="mobile-menu" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="Sposnor.html" class="active">Sponsors</a></li>
+        </ul>
+        <div class="desktop-main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="Sposnor.html" class="active">Sponsors</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search products..." style="display: none;">
+            <div class="search-icon" onclick="toggleSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="search-recommendations" id="search-recommendations"></div>
+        </div>
+        <div class="desktop-nav">
+            <a href="login.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Login
+            </a>
+            <a href="register.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M12 7C12 9.20914 10.2091 11 8 11C5.79086 11 4 9.20914 4 7C4 4.79086 5.79086 3 8 3C10.2091 3 12 4.79086 12 7ZM20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Register
+            </a>
+        </div>
+        <div class="cart-container" onclick="toggleCart()">
+            <span>🛒 Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="sponsor-hero">
+            <div class="hero-content">
+                <h1 class="section-title">Become a SPORTNEST Sponsor</h1>
+                <p class="hero-subtitle">Join our elite network of partners and elevate your brand with India's premier sports equipment platform</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Monthly Orders</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-globe"></i>
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Partner Brands</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Sponsor Section -->
+        <section class="why-sponsor">
+            <h2 class="section-title">Why Partner with SPORTNEST?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Targeted Audience</h3>
+                    <p>Reach passionate sports enthusiasts and athletes across India with precision marketing</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Brand Visibility</h3>
+                    <p>Increase your brand recognition through strategic placement and co-branding opportunities</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Partnership Growth</h3>
+                    <p>Collaborate with leading sports brands and expand your market presence</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Premium Association</h3>
+                    <p>Associate your brand with quality, performance, and excellence in sports</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sponsorship Packages -->
+        <section class="sponsorship-packages">
+            <h2 class="section-title">Sponsorship Packages</h2>
+            <div class="packages-grid">
+                <div class="package-card bronze">
+                    <div class="package-header">
+                        <h3>Bronze Partner</h3>
+                        <div class="price">₹25,000/year</div>
+                    </div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> Logo on website footer</li>
+                        <li><i class="fas fa-check"></i> Social media mentions</li>
+                        <li><i class="fas fa-check"></i> Email newsletter feature</li>
+                        <li><i class="fas fa-check"></i> Basic analytics report</li>
+                    </ul>
+                    <button class="package-btn" onclick="contactSponsor('Bronze')">Get Started</button>
+                </div>
+                <div class="package-card silver">
+                    <div class="package-header">
+                        <h3>Silver Partner</h3>
+                        <div class="price">₹50,000/year</div>
+                        <div class="popular">Most Popular</div>
+                    </div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> All Bronze benefits</li>
+                        <li><i class="fas fa-check"></i> Featured on homepage</li>
+                        <li><i class="fas fa-check"></i> Product co-branding</li>
+                        <li><i class="fas fa-check"></i> Monthly performance report</li>
+                        <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                    </ul>
+                    <button class="package-btn" onclick="contactSponsor('Silver')">Get Started</button>
+                </div>
+                <div class="package-card gold">
+                    <div class="package-header">
+                        <h3>Gold Partner</h3>
+                        <div class="price">₹1,00,000/year</div>
+                    </div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> All Silver benefits</li>
+                        <li><i class="fas fa-check"></i> Prime banner placement</li>
+                        <li><i class="fas fa-check"></i> Custom marketing campaigns</li>
+                        <li><i class="fas fa-check"></i> Event sponsorship opportunities</li>
+                        <li><i class="fas fa-check"></i> Exclusive brand features</li>
+                    </ul>
+                    <button class="package-btn" onclick="contactSponsor('Gold')">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <h2 class="section-title">What Our Partners Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Partnering with SPORTNEST has significantly boosted our brand visibility among sports enthusiasts. Their platform reaches the right audience."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="John Smith">
+                        <div>
+                            <h4>John Smith</h4>
+                            <span>Marketing Director, Nike India</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The analytics and insights provided by SPORTNEST have helped us optimize our marketing strategies effectively."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Sarah Johnson">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <span>Brand Manager, Adidas</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"SPORTNEST's professional approach and dedicated support team make them an ideal partner for any sports brand."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="Mike Davis">
+                        <div>
+                            <h4>Mike Davis</h4>
+                            <span>CEO, Puma India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="contact-form-section">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-form-container">
+                <div class="contact-info">
+                    <h3>Ready to Partner?</h3>
+                    <p>Contact our sponsorship team to discuss partnership opportunities and customized packages.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>sponsorship@sportnest.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91-123-456-7890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Mumbai, India</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="sponsor-form" id="sponsor-form">
+                    <div class="form-group">
+                        <input type="text" id="company-name" placeholder="Company Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="contact-person" placeholder="Contact Person" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="interest-package" required>
+                            <option value="">Select Package of Interest</option>
+                            <option value="bronze">Bronze Partner</option>
+                            <option value="silver">Silver Partner</option>
+                            <option value="gold">Gold Partner</option>
+                            <option value="custom">Custom Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Tell us about your partnership goals..." rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SPORTNEST</h3>
+                <p>Welcome to SPORTNEST, your one-stop destination for premium sports gear, apparel, and accessories. We are passionate about empowering athletes, fitness enthusiasts, and sports lovers with high-quality products that enhance performance and comfort.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="Sposnor.html">Sponsors</a></li>
+                    <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+                    <li><a href="#" onclick="filterCategory('football')">Football</a></li>
+                    <li><a href="#" onclick="filterCategory('badminton')">Badminton</a></li>
+                    <li><a href="#" onclick="filterCategory('accessories')">Accessories</a></li>
+                    <li><a href="#" onclick="filterCategory('cricket')">Cricket</a></li>
+                    <li><a href="#" onclick="filterCategory('golf')">Golf</a></li>
+                    <li><a href="#" onclick="filterCategory('hockey')">Hockey</a></li>
+                    <li><a href="#" onclick="filterCategory('volleyball')">Volleyball</a></li>
+                    <li><a href="#" onclick="filterCategory('cycling')">Cycling</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@sportnest.com</p>
+                <p>Phone: +91-123-456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Secured Payment Gateways</h3>
+                <div class="payment-apps">
+                    <img src="assetspay/amazonpay.jpg" alt="Amazon Pay" class="payment-app">
+                    <img src="assetspay/bhim.png" alt="BHIM" class="payment-app">
+                    <img src="assetspay/Google-Pay.jpg" alt="Google Pay" class="payment-app">
+                    <img src="assetspay/paytm.png" alt="Paytm" class="payment-app">
+                    <img src="assetspay/phonepe.jpg" alt="PhonePe" class="payment-app">
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Sportnest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Sponsor form submission
+        document.getElementById('sponsor-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = {
+                companyName: document.getElementById('company-name').value,
+                contactPerson: document.getElementById('contact-person').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                package: document.getElementById('interest-package').value,
+                message: document.getElementById('message').value
+            };
+
+            // In a real application, this would send data to a server
+            alert('Thank you for your interest! Our sponsorship team will contact you within 24 hours.');
+            this.reset();
+        });
+
+        function contactSponsor(packageType) {
+            document.getElementById('interest-package').value = packageType.toLowerCase();
+            document.querySelector('.contact-form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            observer.observe(stat);
+        });
+    </script>
+</body>

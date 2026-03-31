@@ -1,0 +1,327 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>SPORTNEST - Products</title>  
+    <link rel="stylesheet" href="style.css">  
+</head>  
+<body>  
+  
+    <!-- Promotional Bar - Full width scrolling offer -->
+    <div class="promo-bar">
+        <div class="promo-text">🔥 Flat 50% OFF on Sports Gear – Limited Time Offer!</div>
+    </div>
+  
+    <nav class="navbar">
+        <div class="logo">SPORTNEST</div>
+        <div class="menu-toggle" id="mobile-menu" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="products.html" onclick="filterCategory('all')">All Products</a></li>
+
+            <div class="menu-section">
+                <div class="menu-category">Outdoor Games</div>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('football')">Football</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('football-balls')">Balls</a></li>
+                        <li><a href="#" onclick="filterCategory('football-shoes')">Shoes</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('cricket')">Cricket</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('cricket-bats')">Bats</a></li>
+                        <li><a href="#" onclick="filterCategory('cricket-balls')">Balls</a></li>
+                        <li><a href="#" onclick="filterCategory('cricket-pads')">Pads</a></li>
+                        <li><a href="#" onclick="filterCategory('cricket-gloves')">Gloves</a></li>
+                        <li><a href="#" onclick="filterCategory('cricket-helmets')">Helmets</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('hockey')">Hockey</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('hockey-sticks')">Sticks</a></li>
+                        <li><a href="#" onclick="filterCategory('hockey-balls')">Balls</a></li>
+                        <li><a href="#" onclick="filterCategory('hockey-pads')">Pads</a></li>
+                        <li><a href="#" onclick="filterCategory('hockey-gloves')">Gloves</a></li>
+                        <li><a href="#" onclick="filterCategory('hockey-helmets')">Helmets</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('volleyball')">Volleyball</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('volleyball-balls')">Balls</a></li>
+                        <li><a href="#" onclick="filterCategory('volleyball-nets')">Nets</a></li>
+                        <li><a href="#" onclick="filterCategory('volleyball-knee-pads')">Knee Pads</a></li>
+                        <li><a href="#" onclick="filterCategory('volleyball-shoes')">Shoes</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-category">Indoor Games</div>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('badminton')">Badminton</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('badminton-rackets')">Rackets</a></li>
+                        <li><a href="#" onclick="filterCategory('badminton-shuttlecocks')">Shuttlecocks</a></li>
+                        <li><a href="#" onclick="filterCategory('badminton-nets')">Nets</a></li>
+                        <li><a href="#" onclick="filterCategory('badminton-grips')">Grips</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-category">Other Sports</div>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('golf')">Golf</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('golf-clubs')">Clubs</a></li>
+                        <li><a href="#" onclick="filterCategory('golf-balls')">Balls</a></li>
+                        <li><a href="#" onclick="filterCategory('golf-bags')">Bags</a></li>
+                        <li><a href="#" onclick="filterCategory('golf-gloves')">Gloves</a></li>
+                        <li><a href="#" onclick="filterCategory('golf-shoes')">Shoes</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('cycling')">Cycling</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('cycling-bikes')">Bikes</a></li>
+                        <li><a href="#" onclick="filterCategory('cycling-helmets')">Helmets</a></li>
+                        <li><a href="#" onclick="filterCategory('cycling-gloves')">Gloves</a></li>
+                        <li><a href="#" onclick="filterCategory('cycling-shoes')">Shoes</a></li>
+                        <li><a href="#" onclick="filterCategory('cycling-jerseys')">Jerseys</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-category">Accessories</div>
+                <li class="dropdown">
+                    <a href="#" onclick="filterCategory('accessories')">Accessories</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="filterCategory('accessories-bags')">Bags</a></li>
+                        <li><a href="#" onclick="filterCategory('accessories-bottles')">Bottles</a></li>
+                        <li><a href="#" onclick="filterCategory('accessories-towels')">Towels</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="desktop-main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search products..." style="display: none;">
+            <div class="search-icon" onclick="toggleSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="search-recommendations" id="search-recommendations"></div>
+        </div>
+        <div class="desktop-nav">
+            <a href="order-success.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M20 7L12 3L4 7M20 7V17M20 7L12 11M12 11L4 7M12 11V21M4 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Orders
+            </a>
+            <a href="login.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Login
+            </a>
+            <a href="register.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M12 7C12 9.20914 10.2091 11 8 11C5.79086 11 4 9.20914 4 7C4 4.79086 5.79086 3 8 3C10.2091 3 12 4.79086 12 7ZM20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Register
+            </a>
+        </div>
+        <div class="cart-container" onclick="toggleCart()">
+            <span>🛒 Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+  
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <h2 class="section-title">Top Brands</h2>
+        
+        <div class="brand-category">
+            <div class="brand-grid">
+                <a href="brand.html?brand=nike" class="brand-card">
+                    <img src="logo/nike.png" alt="Nike">
+                    <span class="brand-name">Nike</span>
+                </a>
+                <a href="brand.html?brand=adidas" class="brand-card">
+                    <img src="logo/adidas.jpg" alt="Adidas">
+                    <span class="brand-name">Adidas</span>
+                </a>
+                <a href="brand.html?brand=puma" class="brand-card">
+                    <img src="logo/puma.jpg" alt="Puma">
+                    <span class="brand-name">Puma</span>
+                </a>
+                <a href="brand.html?brand=reebok" class="brand-card">
+                    <img src="logo/Reebok.png" alt="Reebok">
+                    <span class="brand-name">Reebok</span>
+                </a>
+                <a href="brand.html?brand=under-armour" class="brand-card">
+                    <img src="logo/under-armour.png" alt="Under Armour">
+                    <span class="brand-name">Under Armour</span>
+                </a>
+                <a href="brand.html?brand=new-balance" class="brand-card">
+                    <img src="logo/new balance.png" alt="New Balance">
+                    <span class="brand-name">New Balance</span>
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Product Sections -->
+    <main class="container">
+        <!-- Filtered Products Section (shown when category is selected) -->
+        <div id="filtered-products-section" style="display: none;">
+            <h2 class="section-title" id="category-title">Products</h2>
+            <div class="product-grid" id="filtered-product-grid"></div>
+            <button class="add-btn" onclick="filterCategory('all')" style="margin-top: 20px;">Show All Products</button>
+        </div>
+
+        <!-- All Category Sections (shown when "All Products" is selected) -->
+        <div id="all-categories-sections">
+            <!-- Shoes Section -->
+            <h2 class="section-title">Shoes Collection</h2>
+            <div class="product-grid" id="shoes-grid"></div>
+
+            <!-- Football Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Football Gear</h2>
+            <div class="product-grid" id="football-grid"></div>
+
+            <!-- Badminton Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Badminton Gear</h2>
+            <div class="product-grid" id="badminton-grid"></div>
+
+            <!-- Cricket Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Cricket Gear</h2>
+            <div class="product-grid" id="cricket-grid"></div>
+
+            <!-- Accessories Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Sports Accessories</h2>
+            <div class="product-grid" id="accessories-grid"></div>
+
+            <!-- Cycling Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Cycling Equipment</h2>
+            <div class="product-grid" id="cycling-grid"></div>
+
+            <!-- Golf Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Golf Equipment</h2>
+            <div class="product-grid" id="golf-grid"></div>
+
+            <!-- Hockey Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Hockey Gear</h2>
+            <div class="product-grid" id="hockey-grid"></div>
+
+            <!-- Volleyball Section -->
+            <h2 class="section-title" style="margin-top: 60px;">Volleyball Gear</h2>
+            <div class="product-grid" id="volleyball-grid"></div>
+
+            <!-- All Products Section -->
+            <h2 class="section-title" style="margin-top: 60px;">All Products</h2>
+            <div class="product-grid" id="product-grid"></div>
+        </div>
+    </main>
+  
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="product-details">
+                <div class="product-image">
+                    <img id="modal-product-image" src="" alt="">
+                </div>
+                <div class="product-info">
+                    <h2 id="modal-product-name"></h2>
+                    <p id="modal-product-price" class="price"></p>
+                    <p id="modal-product-description">High-quality sports equipment designed for performance and durability.</p>
+                    <div class="product-actions">
+                        <button id="modal-add-to-cart" class="add-btn">Add to Cart</button>
+                        <button id="modal-buy-now" class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Cart</h3>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items">
+            <p style="padding: 20px;">Your cart is empty.</p>
+        </div>
+        <div class="sidebar-footer">
+            <h4 id="total-price">Total: ₹0</h4>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+  
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SPORTNEST</h3>
+                <p>Welcome to SPORTNEST, your one-stop destination for premium sports gear, apparel, and accessories. We are passionate about empowering athletes, fitness enthusiasts, and sports lovers with high-quality products that enhance performance and comfort.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+                    <li><a href="#" onclick="filterCategory('football')">Football</a></li>
+                    <li><a href="#" onclick="filterCategory('badminton')">Badminton</a></li>
+                    <li><a href="#" onclick="filterCategory('accessories')">Accessories</a></li>
+                    <li><a href="#" onclick="filterCategory('cricket')">Cricket</a></li>
+                    <li><a href="#" onclick="filterCategory('golf')">Golf</a></li>
+                    <li><a href="#" onclick="filterCategory('hockey')">Hockey</a></li>
+                    <li><a href="#" onclick="filterCategory('volleyball')">Volleyball</a></li>
+                    <li><a href="#" onclick="filterCategory('cycling')">Cycling</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#" onclick="filterCategory('games')">Games</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@sportnest.com</p>
+                <p>Phone: +91-123-456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Secured Payment Gateways</h3>
+                <div class="payment-apps">
+                    <img src="assetspay/amazonpay.jpg" alt="Amazon Pay" class="payment-app">
+                    <img src="assetspay/bhim.png" alt="BHIM" class="payment-app">
+                    <img src="assetspay/Google-Pay.jpg" alt="Google Pay" class="payment-app">
+                    <img src="assetspay/paytm.png" alt="Paytm" class="payment-app">
+                    <img src="assetspay/phonepe.jpg" alt="PhonePe" class="payment-app">
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Sportnest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

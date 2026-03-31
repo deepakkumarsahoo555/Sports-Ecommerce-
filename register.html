@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SPORTNEST</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .input-group-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .input-group-row .input-group {
+            flex: 1;
+        }
+        .register-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .login-title {
+            text-align: center;
+            color: #1e293b;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            margin: 20px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="promo-bar">🔥 Flat 50% OFF on Sports Gear – Limited Time Offer!</div>
+
+    <nav class="navbar">
+        <div class="logo">SPORTNEST</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+            <li><a href="#" onclick="filterCategory('football')">Football</a></li>
+            <li><a href="#" onclick="filterCategory('badminton')">Badminton</a></li>
+            <li><a href="#" onclick="filterCategory('accessories')">Accessories</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <div class="cart-container" onclick="toggleCart()">
+            <span>🛒 Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header class="hero login-hero">
+        <div class="hero-overlay">
+            <div class="register-container">
+                <h2 class="login-title">Create Account</h2>
+                <form id="register-form">
+                    <div class="section-title">Personal Information</div>
+                    <div class="input-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        <div id="name-error" class="error-message"></div>
+                    </div>
+                    
+                    <div class="section-title">Account Details</div>
+                    <div class="input-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" name="password" placeholder="Create a password" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="confirm-password">Confirm Password *</label>
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="section-title">Contact Details</div>
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="section-title">Shipping Address</div>
+                    <div class="input-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter your street address">
+                    </div>
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="Enter city">
+                        </div>
+                        <div class="input-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" placeholder="Enter state">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" name="pincode" placeholder="Enter pincode">
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Register</button>
+                </form>
+                <div class="login-footer">
+                    <p>Already have an account? <a href="login.html">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Cart</h3>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items">
+            <p style="padding: 20px;">Your cart is empty.</p>
+        </div>
+        <div class="sidebar-footer">
+            <h4 id="total-price">Total: ₹0</h4>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Registration form handling
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault(); // Prevent default form submission
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const state = document.getElementById('state').value.trim();
+            const pincode = document.getElementById('pincode').value.trim();
+
+            // Basic validation
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Check if full name contains only letters and spaces
+            if (!/^[a-zA-Z\s]+$/.test(name)) {
+                document.getElementById('name-error').textContent = 'Full name should only contain letters and spaces.';
+                return;
+            } else {
+                document.getElementById('name-error').textContent = '';
+            }
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+
+            // Prepare user data
+            const userData = {
+                name: name,
+                email: email,
+                password: password,
+                phone: phone,
+                address: address,
+                city: city,
+                state: state,
+                pincode: pincode
+            };
+
+            try {
+                // Send registration request to server
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Also save to localStorage for cart functionality
+                    let users = JSON.parse(localStorage.getItem('users')) || [];
+                    users.push(userData);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    
+                    // Show success alert
+                    alert('Registration successful! Welcome to SPORTNEST.');
+                    
+                    // Redirect to login page
+                    window.location.href = 'login.html';
+                } else {
+                    alert(result.message || 'Registration failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                // Fallback: try localStorage registration
+                let users = JSON.parse(localStorage.getItem('users')) || [];
+                const existingUser = users.find(user => user.email === email);
+                if (existingUser) {
+                    alert('User with this email already exists.');
+                    return;
+                }
+                users.push(userData);
+                localStorage.setItem('users', JSON.stringify(users));
+                alert('Registration successful! (Local mode)');
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Update cart UI on load
+        updateCartUI();
+    </script>
+</body>
+</html>
+

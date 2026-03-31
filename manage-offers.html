@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Offers - SPORTNEST Admin</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .search-box {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            padding: 8px;
+            width: 80px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .save-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .save-btn:hover {
+            background: #218838;
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .product-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Manage Product Offers</h1>
+            <a href="admin.html" class="back-btn">Back to Admin</a>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            Offers saved successfully! Changes will be reflected on the home page.
+        </div>
+        
+        <input type="text" class="search-box" id="searchInput" placeholder="Search products..." onkeyup="filterProducts()">
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Current Price</th>
+                    <th>MRP (Original Price)</th>
+                    <th>Offer %</th>
+                    <th>New Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="productTable">
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let offers = {};
+        
+        // Load offers from localStorage
+        function loadCurrentOffers() {
+            const savedOffers = localStorage.getItem('productOffers');
+            if (savedOffers) {
+                offers = JSON.parse(savedOffers);
+            }
+        }
+        
+        // Save offers to localStorage
+        function saveCurrentOffers() {
+            localStorage.setItem('productOffers', JSON.stringify(offers));
+            document.getElementById('successMessage').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        }
+        
+        // Update offer for a product
+        function updateOffer(productId, offer, mrp) {
+            offers[productId] = {
+                offer: parseInt(offer),
+                mrp: parseInt(mrp)
+            };
+            saveCurrentOffers();
+            renderProducts();
+        }
+        
+        // Render products table
+        function renderProducts(filter = '') {
+            const tbody = document.getElementById('productTable');
+            const filteredProducts = products.filter(p => 
+                p.name.toLowerCase().includes(filter.toLowerCase()) || 
+                p.brand.toLowerCase().includes(filter.toLowerCase())
+            );
+            
+            tbody.innerHTML = filteredProducts.map(p => {
+                const currentOffer = offers[p.id] || {};
+                const mrp = currentOffer.mrp || p.mrp || p.price;
+                const offer = currentOffer.offer || p.offer || 0;
+                const newPrice = Math.round(mrp * (1 - offer / 100));
+                
+                return `
+                    <tr>
+                        <td><img src="${p.img}" class="product-img" alt="${p.name}"></td>
+                        <td><strong>${p.brand}</strong> - ${p.name}</td>
+                        <td>₹${p.price}</td>
+                        <td>
+                            <input type="number" id="mrp-${p.id}" value="${mrp}" min="0" onchange="updateNewPrice(${p.id})">
+                        </td>
+                        <td>
+                            <input type="number" id="offer-${p.id}" value="${offer}" min="0" max="100" onchange="updateNewPrice(${p.id})">%
+                        </td>
+                        <td id="newPrice-${p.id}">₹${newPrice}</td>
+                        <td>
+                            <button class="save-btn" onclick="saveOfferForProduct(${p.id})">Save</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Update new price display
+        function updateNewPrice(productId) {
+            const mrp = parseInt(document.getElementById(`mrp-${productId}`).value) || 0;
+            const offer = parseInt(document.getElementById(`offer-${productId}`).value) || 0;
+            const newPrice = Math.round(mrp * (1 - offer / 100));
+            document.getElementById(`newPrice-${productId}`).textContent = `₹${newPrice}`;
+        }
+        
+        // Save offer for a specific product
+        function saveOfferForProduct(productId) {
+            const mrp = parseInt(document.getElementById(`mrp-${productId}`).value);
+            const offer = parseInt(document.getElementById(`offer-${productId}`).value);
+            updateOffer(productId, offer, mrp);
+        }
+        
+        // Filter products
+        function filterProducts() {
+            const filter = document.getElementById('searchInput').value;
+            renderProducts(filter);
+        }
+        
+        // Initialize
+        loadCurrentOffers();
+        renderProducts();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SPORTNEST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="promo-bar">🔥 Flat 50% OFF on Sports Gear – Limited Time Offer!</div>
+
+    <nav class="navbar">
+        <div class="logo">SPORTNEST</div>
+        <div class="menu-toggle" id="mobile-menu" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+
+            <div class="menu-section">
+                <div class="menu-category">Outdoor Games</div>
+                <li class="dropdown">
+                    <a href="index.html#football" onclick="filterCategory('football')">Football</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#football-balls" onclick="filterCategory('football-balls')">Balls</a></li>
+                        <li><a href="index.html#football-shoes" onclick="filterCategory('football-shoes')">Shoes</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="index.html#cricket" onclick="filterCategory('cricket')">Cricket</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#cricket-bats" onclick="filterCategory('cricket-bats')">Bats</a></li>
+                        <li><a href="index.html#cricket-balls" onclick="filterCategory('cricket-balls')">Balls</a></li>
+                        <li><a href="index.html#cricket-pads" onclick="filterCategory('cricket-pads')">Pads</a></li>
+                        <li><a href="index.html#cricket-gloves" onclick="filterCategory('cricket-gloves')">Gloves</a></li>
+                        <li><a href="index.html#cricket-helmets" onclick="filterCategory('cricket-helmets')">Helmets</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="index.html#hockey" onclick="filterCategory('hockey')">Hockey</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#hockey-sticks" onclick="filterCategory('hockey-sticks')">Sticks</a></li>
+                        <li><a href="index.html#hockey-balls" onclick="filterCategory('hockey-balls')">Balls</a></li>
+                        <li><a href="index.html#hockey-pads" onclick="filterCategory('hockey-pads')">Pads</a></li>
+                        <li><a href="index.html#hockey-gloves" onclick="filterCategory('hockey-gloves')">Gloves</a></li>
+                        <li><a href="index.html#hockey-helmets" onclick="filterCategory('hockey-helmets')">Helmets</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="index.html#volleyball" onclick="filterCategory('volleyball')">Volleyball</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#volleyball-balls" onclick="filterCategory('volleyball-balls')">Balls</a></li>
+                        <li><a href="index.html#volleyball-nets" onclick="filterCategory('volleyball-nets')">Nets</a></li>
+                        <li><a href="index.html#volleyball-knee-pads" onclick="filterCategory('volleyball-knee-pads')">Knee Pads</a></li>
+                        <li><a href="index.html#volleyball-shoes" onclick="filterCategory('volleyball-shoes')">Shoes</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-category">Indoor Games</div>
+                <li class="dropdown">
+                    <a href="index.html#badminton" onclick="filterCategory('badminton')">Badminton</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#badminton-rackets" onclick="filterCategory('badminton-rackets')">Rackets</a></li>
+                        <li><a href="index.html#badminton-shuttlecocks" onclick="filterCategory('badminton-shuttlecocks')">Shuttlecocks</a></li>
+                        <li><a href="index.html#badminton-nets" onclick="filterCategory('badminton-nets')">Nets</a></li>
+                        <li><a href="index.html#badminton-grips" onclick="filterCategory('badminton-grips')">Grips</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-category">Other Sports</div>
+                <li class="dropdown">
+                    <a href="index.html#golf" onclick="filterCategory('golf')">Golf</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#golf-clubs" onclick="filterCategory('golf-clubs')">Clubs</a></li>
+                        <li><a href="index.html#golf-balls" onclick="filterCategory('golf-balls')">Balls</a></li>
+                        <li><a href="index.html#golf-bags" onclick="filterCategory('golf-bags')">Bags</a></li>
+                        <li><a href="index.html#golf-gloves" onclick="filterCategory('golf-gloves')">Gloves</a></li>
+                        <li><a href="index.html#golf-shoes" onclick="filterCategory('golf-shoes')">Shoes</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="index.html#cycling" onclick="filterCategory('cycling')">Cycling</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#cycling-bikes" onclick="filterCategory('cycling-bikes')">Bikes</a></li>
+                        <li><a href="index.html#cycling-helmets" onclick="filterCategory('cycling-helmets')">Helmets</a></li>
+                        <li><a href="index.html#cycling-gloves" onclick="filterCategory('cycling-gloves')">Gloves</a></li>
+                        <li><a href="index.html#cycling-shoes" onclick="filterCategory('cycling-shoes')">Shoes</a></li>
+                        <li><a href="index.html#cycling-jerseys" onclick="filterCategory('cycling-jerseys')">Jerseys</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-category">Accessories</div>
+                <li class="dropdown">
+                    <a href="index.html#accessories" onclick="filterCategory('accessories')">Accessories</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#accessories-bags" onclick="filterCategory('accessories-bags')">Bags</a></li>
+                        <li><a href="index.html#accessories-bottles" onclick="filterCategory('accessories-bottles')">Bottles</a></li>
+                        <li><a href="index.html#accessories-towels" onclick="filterCategory('accessories-towels')">Towels</a></li>
+                    </ul>
+                </li>
+            </div>
+
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="desktop-main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About Us</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search products..." style="display: none;">
+            <div class="search-icon" onclick="toggleSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="search-recommendations" id="search-recommendations"></div>
+        </div>
+        <div class="desktop-nav">
+            <a href="login.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Login
+            </a>
+            <a href="register.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                    <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M12 7C12 9.20914 10.2091 11 8 11C5.79086 11 4 9.20914 4 7C4 4.79086 5.79086 3 8 3C10.2091 3 12 4.79086 12 7ZM20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Register
+            </a>
+        </div>
+        <div class="cart-container" onclick="toggleCart()">
+            <span>🛒 Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="about-hero">
+            <h1 class="section-title">About Us</h1>
+            <p class="about-intro">Welcome to SPORTNEST, your premier destination for high-quality sports equipment and gear. We are passionate about empowering athletes, fitness enthusiasts, and sports lovers with premium products that enhance performance, comfort, and enjoyment in every sport.</p>
+        </section>
+
+        <section class="about-content">
+            <div class="about-card">
+                <h2>Our Mission</h2>
+                <p>To provide athletes and sports enthusiasts with top-tier equipment that inspires excellence, promotes health, and fosters a love for sports. We believe that the right gear can make the difference between good and great performance.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>Our Vision</h2>
+                <p>To become the leading online sports retail platform that sets the standard for quality, customer service, and innovation in the sports industry. We envision a world where everyone has access to premium sports equipment that helps them achieve their goals.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>Our Services</h2>
+                <ul>
+                    <li><strong>Wide Product Range:</strong> From footballs to badminton rackets, cricket bats to cycling gear – we offer comprehensive sports equipment for all disciplines.</li>
+                    <li><strong>Quality Assurance:</strong> All our products undergo rigorous quality checks to ensure they meet the highest standards of durability and performance.</li>
+                    <li><strong>Expert Guidance:</strong> Our knowledgeable team provides expert advice to help you choose the right equipment for your needs and skill level.</li>
+                    <li><strong>Fast Delivery:</strong> Enjoy free shipping on orders above ₹599 and quick delivery across India.</li>
+                    <li><strong>Secure Payments:</strong> Multiple secure payment options including UPI, credit/debit cards, and popular digital wallets.</li>
+                    <li><strong>Customer Support:</strong> 24/7 customer support to assist you with any queries or concerns.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SPORTNEST</h3>
+                <p>Welcome to SPORTNEST, your one-stop destination for premium sports gear, apparel, and accessories. We are passionate about empowering athletes, fitness enthusiasts, and sports lovers with high-quality products that enhance performance and comfort.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="index.html#all" onclick="filterCategory('all')">All Products</a></li>
+                    <li><a href="index.html#football" onclick="filterCategory('football')">Football</a></li>
+                    <li><a href="index.html#badminton" onclick="filterCategory('badminton')">Badminton</a></li>
+                    <li><a href="index.html#accessories" onclick="filterCategory('accessories')">Accessories</a></li>
+                    <li><a href="index.html#cricket" onclick="filterCategory('cricket')">Cricket</a></li>
+                    <li><a href="index.html#golf" onclick="filterCategory('golf')">Golf</a></li>
+                    <li><a href="index.html#hockey" onclick="filterCategory('hockey')">Hockey</a></li>
+                    <li><a href="index.html#volleyball" onclick="filterCategory('volleyball')">Volleyball</a></li>
+                    <li><a href="index.html#cycling" onclick="filterCategory('cycling')">Cycling</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@sportnest.com</p>
+                <p>Phone: +91-123-456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Secured Payment Gateways</h3>
+                <div class="payment-apps">
+                    <img src="assetspay/amazonpay.jpg" alt="Amazon Pay" class="payment-app">
+                    <img src="assetspay/bhim.png" alt="BHIM" class="payment-app">
+                    <img src="assetspay/Google-Pay.jpg" alt="Google Pay" class="payment-app">
+                    <img src="assetspay/paytm.png" alt="Paytm" class="payment-app">
+                    <img src="assetspay/phonepe.jpg" alt="PhonePe" class="payment-app">
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Sportnest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Selection | SPORTNEST</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="payment-selection-page">
+
+    <!-- Promo Bar -->
+    <div class="promo-bar">🔥 Flat 50% OFF on Sports Gear – Limited Time Offer!</div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">SPORTNEST</div>
+        <div class="menu-toggle" id="mobile-menu" onclick="toggleMenu()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+            <li><a href="#" onclick="filterCategory('football')">Football</a></li>
+            <li><a href="#" onclick="filterCategory('badminton')">Badminton</a></li>
+            <li><a href="#" onclick="filterCategory('accessories')">Accessories</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search products..." style="display: none;">
+            <div class="search-icon" onclick="toggleSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+        <div class="cart-container" onclick="toggleCart()">
+            <span>🛒 Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-4">
+        <h2 class="section-title">Select Payment Method</h2>
+
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <div class="progress-step completed">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </div>
+            <div class="progress-step completed">
+                <i class="fas fa-clipboard-check"></i> Checkout
+            </div>
+            <div class="progress-step active">
+                <i class="fas fa-credit-card"></i> Payment
+            </div>
+            <div class="progress-step">
+                <i class="fas fa-check-circle"></i> Success
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Payment Methods Column -->
+            <div class="col-lg-8">
+                <div class="payment-card">
+                    <!-- UPI Section -->
+                    <div class="payment-section">
+                        <h5 class="payment-section-title">UPI</h5>
+                        <div class="payment-options-list">
+                            
+                            <!-- PhonePe Option -->
+                            <label class="payment-option-item">
+                                <input type="radio" name="payment_method" value="phonepe">
+                                <span class="payment-radio-custom"></span>
+                                <div class="payment-option-content">
+                                    <img src="assetspay/phonepe.jpg" alt="PhonePe" class="payment-icon">
+                                    <div class="payment-option-info">
+                                        <span class="payment-option-title">PhonePe</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Pay by any UPI App -->
+                            <label class="payment-option-item">
+                                <input type="radio" name="payment_method" value="upi">
+                                <span class="payment-radio-custom"></span>
+                                <div class="payment-option-content">
+                                    <div class="payment-apps-icons">
+                                        <img src="assetspay/Google-Pay.jpg" alt="Google Pay" class="app-icon">
+                                        <img src="assetspay/phonepe.jpg" alt="PhonePe" class="app-icon">
+                                        <img src="assetspay/paytm.png" alt="Paytm" class="app-icon">
+                                    </div>
+                                    <div class="payment-option-info">
+                                        <span class="payment-option-title">Pay by any UPI App</span>
+                                        <span class="payment-option-desc">Google Pay, PhonePe, Paytm and more</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Credit & Debit Cards Section -->
+                    <div class="payment-section">
+                        <h5 class="payment-section-title">CREDIT & DEBIT CARDS</h5>
+                        <div class="payment-options-list">
+                            <label class="payment-option-item">
+                                <input type="radio" name="payment_method" value="card">
+                                <span class="payment-radio-custom"></span>
+                                <div class="payment-option-content">
+                                    <div class="card-icons">
+                                        <i class="fab fa-cc-visa card-icon"></i>
+                                        <i class="fab fa-cc-mastercard card-icon"></i>
+                                        <i class="fab fa-cc-amex card-icon"></i>
+                                        <i class="fab fa-cc-discover card-icon"></i>
+                                    </div>
+                                    <div class="payment-option-info">
+                                        <span class="payment-option-title">Credit / Debit Card</span>
+                                        <span class="payment-option-desc">Visa, Mastercard, Amex, RuPay</span>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <!-- Add New Card Button -->
+                            <button class="add-card-btn" onclick="showCardForm()">
+                                <i class="fas fa-plus"></i> Add a new credit or debit card
+                            </button>
+
+                            <!-- Card Form (Hidden by default) -->
+                            <div class="card-form-container" id="card-form">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Card Number" maxlength="19">
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="text" class="form-control" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="text" class="form-control" placeholder="CVV" maxlength="4">
+                                    </div>
+                                </div>
+                                <input type="text" class="form-control" placeholder="Name on Card">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Ways to Pay Section -->
+                    <div class="payment-section">
+                        <h5 class="payment-section-title">MORE WAYS TO PAY</h5>
+                        <div class="payment-options-list">
+                            
+                            <!-- Amazon Pay Balance -->
+                            <label class="payment-option-item">
+                                <input type="radio" name="payment_method" value="amazonpay">
+                                <span class="payment-radio-custom"></span>
+                                <div class="payment-option-content">
+                                    <img src="assetspay/amazonpay.jpg" alt="Amazon Pay" class="payment-icon-small">
+                                    <div class="payment-option-info">
+                                        <span class="payment-option-title">Amazon Pay Balance</span>
+                                        <span class="payment-balance">₹0.00</span>
+                                    </div>
+                                    <button class="add-now-btn">Add Now</button>
+                                </div>
+                            </label>
+
+                            <!-- EMI -->
+                            <label class="payment-option-item">
+                                <input type="radio" name="payment_method" value="emi">
+                                <span class="payment-radio-custom"></span>
+                                <div class="payment-option-content">
+                                    <i class="fas fa-calendar-alt payment-icon-text"></i>
+                                    <div class="payment-option-info">
+                                        <span class="payment-option-title">EMI</span>
+                                        <span class="payment-option-desc">Easy Monthly Installments</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Net Banking -->
+                            <label class="payment-option-item">
+                                <input type="radio" name="payment_method" value="netbanking">
+                                <span class="payment-radio-custom"></span>
+                                <div class="payment-option-content">
+                                    <i class="fas fa-university payment-icon-text"></i>
+                                    <div class="payment-option-info">
+                                        <span class="payment-option-title">Net Banking</span>
+                                        <span class="payment-option-desc">All Major Banks Supported</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Cash on Delivery -->
+                            <label class="payment-option-item">
+                                <input type="radio" name="payment_method" value="cod">
+                                <span class="payment-radio-custom"></span>
+                                <div class="payment-option-content">
+                                    <i class="fas fa-money-bill-wave payment-icon-text"></i>
+                                    <div class="payment-option-info">
+                                        <span class="payment-option-title">Cash on Delivery / Pay on Delivery</span>
+                                        <span class="payment-option-desc">Cash, UPI and Cards accepted</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Promo Code Section -->
+                    <div class="promo-code-section">
+                        <button class="promo-code-toggle" onclick="togglePromoCode()">
+                            <i class="fas fa-tag"></i>
+                            <span>Add Gift Card or Promo Code</span>
+                            <i class="fas fa-chevron-down" id="promo-arrow"></i>
+                        </button>
+                        <div class="promo-code-content" id="promo-content">
+                            <div class="promo-input-group">
+                                <input type="text" class="form-control" placeholder="Enter promo code">
+                                <button class="apply-btn">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary Column -->
+            <div class="col-lg-4">
+                <div class="order-summary-card">
+                    <h5 class="order-summary-title">Order Summary</h5>
+                    
+                    <div class="order-items" id="order-items">
+                        <!-- Order items will be populated by JS -->
+                    </div>
+                    
+                    <div class="order-summary-divider"></div>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal-price">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span id="delivery-price">₹50</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (18% GST)</span>
+                        <span id="tax-price">₹0</span>
+                    </div>
+                    
+                    <div class="order-summary-divider"></div>
+                    
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="order-total-price">₹0</span>
+                    </div>
+
+                    <div class="order-benefits">
+                        <div class="benefit-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>100% Safe & Secure Payment</span>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Easy Returns Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sticky Continue Button -->
+    <div class="sticky-continue-bar">
+        <div class="sticky-amount">
+            <span>Total:</span>
+            <span id="sticky-total">₹0</span>
+        </div>
+        <button class="continue-btn" onclick="proceedToCheckout()">
+            Continue
+        </button>
+    </div>
+
+    <!-- PhonePe QR Code Modal -->
+    <div class="phonepe-qr-modal" id="phonepeQrModal">
+        <div class="phonepe-qr-content">
+            <span class="phonepe-qr-close" onclick="closePhonePeQR()">&times;</span>
+            <div class="phonepe-qr-header">
+                <h3>PhonePe Payment</h3>
+                <p>Scan the QR code to pay</p>
+            </div>
+            <div class="phonepe-qr-image">
+                <img src="assetspay/phonepep.jpeg" alt="PhonePe QR Code">
+            </div>
+            <div class="phonepe-amount-display">
+                <span>Amount to Pay</span>
+                <span id="phonepeAmount">₹0</span>
+            </div>
+            <div class="phonepe-qr-instructions">
+                <h4>How to Pay:</h4>
+                <ol>
+                    <li>Open PhonePe app on your phone</li>
+                    <li>Scan the QR code shown above</li>
+                    <li>Verify the payment amount</li>
+                    <li>Complete the payment on your phone</li>
+                    <li>Wait for confirmation on this screen</li>
+                </ol>
+            </div>
+            <button class="phonepe-qr-btn" onclick="confirmPhonePePayment()">
+                I've Completed the Payment
+            </button>
+            <button class="phonepe-qr-btn secondary" onclick="closePhonePeQR()">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Cart</h3>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items">
+            <p style="padding: 20px;">Your cart is empty.</p>
+        </div>
+        <div class="sidebar-footer">
+            <h4 id="total-price">Total: ₹0</h4>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SPORTNEST</h3>
+                <p>Welcome to SPORTNEST, your one-stop destination for premium sports gear, apparel, and accessories.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" onclick="filterCategory('all')">All Products</a></li>
+                    <li><a href="#" onclick="filterCategory('football')">Football</a></li>
+                    <li><a href="#" onclick="filterCategory('badminton')">Badminton</a></li>
+                    <li><a href="#" onclick="filterCategory('accessories')">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@sportnest.com</p>
+                <p>Phone: +91-123-456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 SPORTNEST. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Load order summary
+        function loadOrderSummary() {
+            const orderItems = document.getElementById('order-items');
+            const subtotalElement = document.getElementById('subtotal-price');
+            const deliveryElement = document.getElementById('delivery-price');
+            const taxElement = document.getElementById('tax-price');
+            const orderTotal = document.getElementById('order-total-price');
+            const stickyTotal = document.getElementById('sticky-total');
+
+            if (cart.length === 0) {
+                orderItems.innerHTML = '<p class="text-muted">Your cart is empty.</p>';
+                subtotalElement.textContent = '₹0';
+                deliveryElement.textContent = '₹0';
+                taxElement.textContent = '₹0';
+                orderTotal.textContent = '₹0';
+                stickyTotal.textContent = '₹0';
+                return;
+            }
+
+            let subtotal = 0;
+            orderItems.innerHTML = cart.map((item, index) => {
+                subtotal += item.price * (item.quantity || 1);
+                return `
+                    <div class="order-item">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="order-item-details">
+                            <div class="order-item-name">${item.name}</div>
+                            <div class="order-item-price">₹${item.price} x ${item.quantity || 1}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const delivery = subtotal > 999 ? 0 : 50;
+            const tax = Math.round(subtotal * 0.18); // 18% GST
+            const total = subtotal + delivery + tax;
+
+            subtotalElement.textContent = '₹' + subtotal;
+            deliveryElement.textContent = '₹' + delivery;
+            taxElement.textContent = '₹' + tax;
+            orderTotal.textContent = '₹' + total;
+            stickyTotal.textContent = '₹' + total;
+        }
+
+        // Toggle Promo Code
+        function togglePromoCode() {
+            const content = document.getElementById('promo-content');
+            const arrow = document.getElementById('promo-arrow');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                arrow.classList.remove('rotate');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                arrow.classList.add('rotate');
+            }
+        }
+
+        // Show Card Form
+        function showCardForm() {
+            const cardForm = document.getElementById('card-form');
+            if (cardForm.style.display === 'block') {
+                cardForm.style.display = 'none';
+            } else {
+                cardForm.style.display = 'block';
+            }
+        }
+
+        // Payment method selection - ensure only one is selected
+        document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove selected class from all payment options
+                document.querySelectorAll('.payment-option-item').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // Add selected class to parent of checked radio
+                if (this.checked) {
+                    this.closest('.payment-option-item').classList.add('selected');
+                }
+            });
+        });
+
+        // Proceed to Checkout - Send selected payment method
+        function proceedToCheckout() {
+            const selectedMethod = document.querySelector('input[name="payment_method"]:checked');
+            
+            if (!selectedMethod) {
+                alert('Please select a payment method to continue.');
+                return;
+            }
+
+            const paymentMethod = selectedMethod.value;
+            
+            // Store selected payment method
+            localStorage.setItem('selectedPaymentMethod', paymentMethod);
+            
+            // Map payment method to readable name
+            const paymentMethods = {
+                'phonepe': 'PhonePe',
+                'upi': 'UPI',
+                'card': 'Credit/Debit Card',
+                'amazonpay': 'Amazon Pay',
+                'emi': 'EMI',
+                'netbanking': 'Net Banking',
+                'cod': 'Cash on Delivery'
+            };
+            
+            const paymentName = paymentMethods[paymentMethod] || paymentMethod;
+            
+            // If PhonePe is selected, show the QR code modal
+            if (paymentMethod === 'phonepe') {
+                showPhonePeQR();
+                return;
+            }
+            
+            // Show confirmation and proceed
+            console.log('Selected Payment Method:', paymentName);
+            
+            // Save order data with payment method
+            saveOrderWithPayment(paymentMethod, paymentName);
+        }
+
+        // Show PhonePe QR Code Modal
+        function showPhonePeQR() {
+            // Calculate total amount
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price * (item.quantity || 1);
+            });
+            const delivery = subtotal > 999 ? 0 : 50;
+            const tax = Math.round(subtotal * 0.18);
+            const totalAmount = subtotal + delivery + tax;
+            
+            // Set the amount in the modal
+            document.getElementById('phonepeAmount').textContent = '₹' + totalAmount;
+            
+            // Show the modal
+            const modal = document.getElementById('phonepeQrModal');
+            modal.classList.add('active');
+        }
+
+        // Close PhonePe QR Code Modal
+        function closePhonePeQR() {
+            const modal = document.getElementById('phonepeQrModal');
+            modal.classList.remove('active');
+        }
+
+        // Confirm PhonePe Payment
+        function confirmPhonePePayment() {
+            const selectedMethod = document.querySelector('input[name="payment_method"]:checked');
+            const paymentMethod = selectedMethod ? selectedMethod.value : 'phonepe';
+            
+            // Map payment method to readable name
+            const paymentMethods = {
+                'phonepe': 'PhonePe',
+                'upi': 'UPI',
+                'card': 'Credit/Debit Card',
+                'amazonpay': 'Amazon Pay',
+                'emi': 'EMI',
+                'netbanking': 'Net Banking',
+                'cod': 'Cash on Delivery'
+            };
+            
+            const paymentName = paymentMethods[paymentMethod] || paymentMethod;
+            
+            // Close modal
+            closePhonePeQR();
+            
+            // Save order data with payment method
+            saveOrderWithPayment(paymentMethod, paymentName);
+        }
+
+        // Save order with payment method
+        async function saveOrderWithPayment(paymentMethod, paymentName) {
+            try {
+                const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+                const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                if (cartItems.length === 0) {
+                    alert('Your cart is empty!');
+                    return;
+                }
+                
+                let subtotal = 0;
+                cartItems.forEach(item => {
+                    subtotal += item.price * (item.quantity || 1);
+                });
+                const delivery = subtotal > 999 ? 0 : 50;
+                const tax = Math.round(subtotal * 0.18);
+                const totalAmount = subtotal + delivery + tax;
+                
+                const orderData = {
+                    user_id: loggedInUser ? loggedInUser.id : 1,
+                    items: cartItems.map(item => ({
+                        id: item.id,
+                        quantity: item.quantity || 1,
+                        price: item.price
+                    })),
+                    total_amount: totalAmount,
+                    payment_method: paymentName,
+                    billing_address: 'As per checkout details'
+                };
+                
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Save order details to localStorage
+                    const orderDetails = {
+                        orderId: result.order_id,
+                        paymentMethod: paymentName,
+                        paymentMethodKey: paymentMethod,
+                        orderDate: new Date().toISOString(),
+                        items: cartItems,
+                        subtotal: subtotal,
+                        delivery: delivery,
+                        tax: tax,
+                        total: totalAmount
+                    };
+                    
+                    localStorage.setItem('lastOrder', JSON.stringify(orderDetails));
+                    localStorage.setItem('lastOrderId', result.order_id);
+                    
+                    // Clear cart
+                    cart = [];
+                    saveCart();
+                    updateCartUI();
+                    
+                    // Redirect to success page
+                    window.location.href = 'order-success.html';
+                } else {
+                    console.error('Error saving order:', result.error);
+                    alert('Error saving order. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error calling order API:', error);
+                
+                // For demo purposes, still proceed even if API fails
+                // Generate a local order ID for demo purposes
+                const localOrderId = Date.now();
+                
+                let subtotal = 0;
+                cart.forEach(item => {
+                    subtotal += item.price * (item.quantity || 1);
+                });
+                const delivery = subtotal > 999 ? 0 : 50;
+                const tax = Math.round(subtotal * 0.18);
+                const totalAmount = subtotal + delivery + tax;
+                
+                const orderDetails = {
+                    orderId: localOrderId,
+                    paymentMethod: paymentName,
+                    paymentMethodKey: paymentMethod,
+                    orderDate: new Date().toISOString(),
+                    items: cart,
+                    subtotal: subtotal,
+                    delivery: delivery,
+                    tax: tax,
+                    total: totalAmount
+                };
+                
+                localStorage.setItem('lastOrder', JSON.stringify(orderDetails));
+                localStorage.setItem('lastOrderId', localOrderId);
+                
+                cart = [];
+                saveCart();
+                updateCartUI();
+                
+                window.location.href = 'order-success.html';
+            }
+        }
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderSummary();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
+
